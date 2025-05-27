@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}" />
+
+    <title>~ Lueur ~ リュール</title>
+  </head>
+  <body>
+    <span class="tab">
+      <div class="user-info">
+        <p>
+          ようこそ {% if username %}{{ username }} さん{% else %}ゲストさん{%
+          endif %}
+        </p>
+      </div>
+      <div class="nav-links">
+        {% if username %}<a href="{{url_for('logout')}}">ログアウト</a
+        ><a href="{{url_for('inquiry')}}">予約確認</a>{% else %}<a
+          href="{{url_for('login')}}"
+          >ログイン</a
+        ><a href="{{url_for('register')}}">会員登録する</a>{% endif %}
+      </div>
+    </span>
+    <header>
+      <h1 class="logo-heading">
+        <span class="visually-hidden">Lueur</span
+        ><img
+          src="{{ url_for('static', filename='images/logo.png') }}"
+          alt="Lueurロゴ"
+          class="logo"
+        />
+      </h1>
+      <div class="image-gallery">
+        <img
+          src="{{ url_for('static', filename='images/salon_1.jpg') }}"
+          alt="美容室の店内"
+          class="salon-image"
+        />
+        <img
+          src="{{ url_for('static', filename='images/salon_2.jpg') }}"
+          alt="シャンプー"
+          class="salon-image"
+        />
+        <img
+          src="{{ url_for('static', filename='images/salon_3.jpg') }}"
+          alt="カット"
+          class="salon-image"
+        />
+      </div>
+    </header>
+
+    <h2>空席確認</h2>
+    <form class="form-container" action="{{url_for('reservation')}}" method="post">
+      <div class="menu_name">
+        メニュー：<select name="menu">
+          <option value="1">カット</option>
+          <option value="2">カラー</option>
+          <option value="3">トリートメント</option>
+        </select>
+      </div>
+      日時：<input type="date" name="date" value="{{today}}" /><br />
+      <div class="time_sel">
+        時間：<select name="time">
+          <option value="am_1">9:00～10:00</option>
+          <option value="am_2">10:00~11:00</option>
+          <option value="am_3">11:00~12:00</option>
+
+          <option value="pm_1">13:00~14:00</option>
+          <option value="pm_2">14:00~15:00</option>
+          <option value="pm_3">15:00~16:00</option>
+          <option value="pm_4">16:00~17:00</option>
+          <option value="pm_5">17:00~18:00</option>
+          <option value="pm_6">18:00~19:00</option></select
+        ><br /><br />
+      </div>
+      <button type="submit">予約する</button>
+    </form>
+  </body>
+</html>

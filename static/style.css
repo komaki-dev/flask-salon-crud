@@ -1,0 +1,221 @@
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  background: linear-gradient(to bottom, #f9f7f6, #ffffff);
+  min-height: 100vh;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  color: #4a3c36;
+  margin-top: 30px;
+  font-weight: 300;
+}
+
+h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-top: 20px;
+  color: #5c4e47;
+}
+p {
+   text-align: center;
+  font-size: 1rem;
+  margin-top: 20px;
+  color: #5c4e47;
+}
+
+.tab {
+  background-color: #e7dcd5;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between; /* 左右に分ける */
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.user-info p {
+  margin: 0;
+  color: #4a3c36;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px; /* リンクの間の余白 */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #4a3c36;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #7b685b;
+}
+
+form {
+  max-width: 400px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+select,
+input[type="date"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background-color: #bfae9d;
+  color: white;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #a89585;
+}
+
+.img-container {
+  height: 200px;
+  background: url("/static/salon.jpg") center/cover no-repeat;
+  margin: 20px 0;
+  border-radius: 10px;
+}
+
+.logo {
+  display: block;
+  margin: 30px auto 40px auto; /* 上40px 下20px 自動中央寄せ */
+  max-width: 300px; /* 最大横幅を300pxに制限 */
+  width: 80%; /* 画面幅に応じて縮む */
+  height: auto; /* 縦横比維持 */
+}
+header {
+  text-align: center;
+}
+.visually-hidden {
+  position: absolute;
+  clip: rect(0 0 0 0);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.image-gallery {
+  display: flex;
+  gap: 20px; /* 画像同士の間隔 */
+  justify-content: center;
+  flex-wrap: wrap; /* スマホで折り返し対応 */
+  margin: 40px auto;
+  max-width: 1000px;
+}
+
+.image-gallery img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.image-gallery img:hover {
+  transform: scale(1.03);
+}
+.image-gallery {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 30px auto 10px auto; /* 上と下の余白を減らす */
+  max-width: 1000px;
+}
+
+.form-container {
+  max-width: 400px;
+  margin: 0 auto 60px auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: relative;
+  top: -10px; /* 画像との間をちょっと詰める */
+}
+
+table {
+  width: 90%;
+  margin: 40px auto;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  font-size: 16px;
+  color: #333;
+}
+
+th, td {
+  padding: 14px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+th {
+  background-color: #f0f0f0;
+  color: #444;
+  font-weight: 600;
+}
+
+tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+tr:hover {
+  background-color: #f3f3f3;
+}
+
+a {
+  color: #6a4e42;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #a97c63;
+  text-decoration: underline;
+}
+
+a.button-link {
+  display: inline-block;
+  background-color: #c7a17a;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+a.button-link:hover {
+  background-color: #b58e65;
+}
