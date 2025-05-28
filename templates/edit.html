@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}" />
+    <title>予約変更 ~ Lueur ~ リュール</title>
+</head>
+<body>
+    <h2>予約の変更</h2>
+    
+
+    <table border="1">
+      <tr>
+        <th>お名前</th>
+        <th>日にち</th>
+        <th>時間</th>
+        <th>メニュー</th>
+        <th>予約の変更やキャンセル</th>
+      </tr>
+      {% for row in edit_inquiry %}
+      <form action="{{url_for('edit',id = row['res_id'])}}" method="post">
+      <tr>
+        <td>{{row["username"]}}</td>
+        <td><input type="date" name="date" value="{{row['date']}}"></td>
+        <td> <select name="time" >
+            {% for value, label in time_dict.items()%}
+            <option value="{{value}}" {% if value == selected_time %}selected{% endif %}>
+                {{label}}</option>
+            {% endfor %}
+          </select
+        ></td>
+        <td><select name="menu">
+          {% for value, label in menu_dict.items()%}
+          <option value="{{value}}" {% if value == selected_menu %}selected{% endif %}>
+          {{label}}</option>{% endfor %}</select></td>
+        <td><button type="submit">変更する</button></td>
+        
+      </tr>
+      {% endfor %}
+      </form>
+    </table>
+    
+</body>
+</html>

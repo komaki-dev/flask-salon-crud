@@ -15,6 +15,7 @@
         <th>日にち</th>
         <th>時間</th>
         <th>メニュー</th>
+        <th>予約の変更やキャンセル</th>
       </tr>
       {% for row in user_inquiry %}
       <tr>
@@ -22,7 +23,7 @@
         <td>{{row["date"]}}</td>
         <td>{{time_dict[row["time"]]}}</td>
         <td>{{menu_dict[row["menu_id"]]}}</td>
-        <td><a href="#"></a></td>
+        <td><a href="{{url_for('edit',id=row.res_id)}}">予約の変更</a><br><a href="#">予約のキャンセル</a></td>
       </tr>
       {% endfor %}
     </table>

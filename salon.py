@@ -158,7 +158,7 @@ def inquiry():
 
     db = get_db()
     user_inquiry =db.execute("SELECT users.username,\
-                            reservations.date,\
+                            reservations.id AS res_id,date,\
                             time, menu_id\
                             FROM users JOIN reservations ON \
                             users.id = reservations.user_id WHERE user_id=?",(user_id,)).fetchall()
@@ -166,7 +166,62 @@ def inquiry():
     return render_template("inquiry.html",user_inquiry=user_inquiry,menu_dict=menu_dict, time_dict=time_dict)
 
         
+@app.route("/edit/<int:id>",methods=["GET","POST"])
+def edit(id):
+    if request.method =="POST":
 
+        date = request.form["date"]
+        time = request.form["time"]
+        menu = request.form["menu"]
+        db = get_db()
+        db.execute("UPDATE reservations SET date=?, time=?, menu_id=? WHERE id=?",(date,time,menu,id))
+        db.commit()
+
+        return redirect(url_for('inquiry'))
+        
+
+
+    menu_dict = {
+        1:"カット",
+        2:"カラー",
+        3:"トリートメント"
+    }
+
+    time_dict ={
+        "am_1":"9:00～10:00",
+        "am_2":"10:00～11:00",
+        "am_3":"11:00～12:00",
+
+        "pm_1":"13:00～14:00",
+        "pm_2":"14:00～15:00",
+        "pm_3":"15:00～16:00",
+        "pm_4":"16:00～17:00",
+        "pm_5":"17:00～18:00",
+        "pm_6":"18:00～19:00"
+    }
+
+    db =get_db()
+    edit_inquiry = db.execute("SELECT users.username,\
+                              reservations.id AS res_id, date,time,menu_id\
+                              FROM users JOIN reservations ON \
+                              users.id =reservations.user_id WHERE reservations.id=?",(id,)).fetchall()
+    selected_time = db.execute("SELECT time FROM reservations WHERE id=?",(id,)).fetchone()["time"]
+    selected_menu = db.execute("SELECT menu_id FROM reservations WHERE id=?",(id,)).fetchone()["menu_id"]
+
+    return render_template("edit.html",edit_inquiry=edit_inquiry,
+                           time_dict=time_dict,
+                           menu_dict=menu_dict,
+                           selected_time=selected_time,selected_menu=selected_menu)
+
+
+@app.route("/cancelled/<int:id>")
+def cancelled(id):
+
+    db = get_db()
+    db.execute("UPDATE reservations SET cancelled = 1 WHERE id=?",(id,))
+    db.commit()
+
+    return redirect(url_for('inquiry'))
 
 
 
