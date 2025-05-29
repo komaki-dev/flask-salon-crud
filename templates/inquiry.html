@@ -23,10 +23,28 @@
         <td>{{row["date"]}}</td>
         <td>{{time_dict[row["time"]]}}</td>
         <td>{{menu_dict[row["menu_id"]]}}</td>
-        <td><a href="{{url_for('edit',id=row.res_id)}}">予約の変更</a><br><a href="#">予約のキャンセル</a></td>
+        <td>
+          <a href="{{url_for('edit',id=row.res_id)}}" class="button-link"
+            >予約の変更</a
+          ><br />
+          <form
+            action="{{url_for('cancelled',id = row.res_id)}}"
+            class="mini-form"
+          >
+            <button
+              class="cancel-btn"
+              type="submit"
+              onclick="return confirm('予約をキャンセルしますか？')"
+            >
+              予約のキャンセル
+            </button>
+          </form>
+        </td>
       </tr>
       {% endfor %}
     </table>
-    
+    <div class="center">
+      <a href="{{url_for('index')}}" class="back-to-top">トップへ戻る</a>
+    </div>
   </body>
 </html>

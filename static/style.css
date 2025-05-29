@@ -219,3 +219,57 @@ a.button-link {
 a.button-link:hover {
   background-color: #b58e65;
 }
+
+.cancel-btn {
+  background-color: #f44336; /* レッド系 */
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s, transform 0.2s;
+  width: 50%;
+}
+
+.cancel-btn:hover {
+  background-color: #d32f2f;
+  transform: scale(1.05);
+}
+
+form.mini-form {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+
+}
+
+a.back-to-top {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 20px auto;
+  text-align: center;
+  text-decoration: none;
+  background-color: #f8e8e8;
+  color: #333;
+  font-weight: bold;
+  border: 2px solid #e0c0c0;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.center {
+  text-align: center;
+  margin-top: 40px;
+}
+
+
+
+a.back-to-top:hover {
+  background-color: #f5cccc;
+  color: #000;
+  border-color: #d8a0a0;
+  transform: translateY(-2px);
+}

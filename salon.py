@@ -26,8 +26,27 @@ def close_db(exception):
 
 @app.route("/")
 def index():
+
+    menu_dict = {
+        1:"カット",
+        2:"カラー",
+        3:"トリートメント"
+    }
+
+    time_dict ={
+        "am_1":"9:00～10:00",
+        "am_2":"10:00～11:00",
+        "am_3":"11:00～12:00",
+
+        "pm_1":"13:00～14:00",
+        "pm_2":"14:00～15:00",
+        "pm_3":"15:00～16:00",
+        "pm_4":"16:00～17:00",
+        "pm_5":"17:00～18:00",
+        "pm_6":"18:00～19:00"
+    }
     username = session.get("username")
-    return render_template("main.html", username=username)
+    return render_template("main.html", username=username,menu_dict=menu_dict,time_dict=time_dict)
 
 
 
@@ -159,9 +178,9 @@ def inquiry():
     db = get_db()
     user_inquiry =db.execute("SELECT users.username,\
                             reservations.id AS res_id,date,\
-                            time, menu_id\
+                            time, menu_id, is_cancelled\
                             FROM users JOIN reservations ON \
-                            users.id = reservations.user_id WHERE user_id=?",(user_id,)).fetchall()
+                            users.id = reservations.user_id WHERE user_id=? AND is_cancelled =?", (user_id,0)).fetchall()
        
     return render_template("inquiry.html",user_inquiry=user_inquiry,menu_dict=menu_dict, time_dict=time_dict)
 
@@ -217,8 +236,10 @@ def edit(id):
 @app.route("/cancelled/<int:id>")
 def cancelled(id):
 
+
     db = get_db()
-    db.execute("UPDATE reservations SET cancelled = 1 WHERE id=?",(id,))
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    db.execute("UPDATE reservations SET is_cancelled = 1, cancelled_at=? WHERE id=?",(now,id))
     db.commit()
 
     return redirect(url_for('inquiry'))

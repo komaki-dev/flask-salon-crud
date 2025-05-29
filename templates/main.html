@@ -52,25 +52,30 @@
     </header>
 
     <h2>空席確認</h2>
-    <form class="form-container" action="{{url_for('reservation')}}" method="post">
+    <form
+      class="form-container"
+      action="{{url_for('reservation')}}"
+      method="post"
+    >
       <div class="menu_name">
         メニュー：<select name="menu">
-          <option value="1">カット</option>
-          <option value="2">カラー</option>
-          <option value="3">トリートメント</option>
+          {% for value, label in menu_dict.items() %}
+          <option value="{{value}}">{{label}}</option>
+          {% endfor %}
         </select>
       </div>
       日時：<input type="date" name="date" value="{{today}}" /><br />
       <div class="time_sel">
         時間：<select name="time">
-          </select
+          {% for value, label in time_dict.items() %}
+          <option value="{{value}}">{{label}}</option>
+          {% endfor %}</select
         ><br /><br />
       </div>
       <button type="submit">予約する</button>
     </form>
   </body>
 </html>
-
 
 <!-- 元のべた書き
 <option value="am_1">9:00～10:00</option>
