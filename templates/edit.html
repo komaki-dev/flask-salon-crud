@@ -31,9 +31,9 @@
           </select
         ></td>
         <td><select name="menu">
-          {% for value, label in menu_dict.items()%}
-          <option value="{{value}}" {% if value == selected_menu %}selected{% endif %}>
-          {{label}}</option>{% endfor %}</select></td>
+          {% for menu in menus%}
+          <option value="{{menu['id']}}" {% if menu['id'] == selected_menu %}selected{% endif %}>
+          {{menu['name']}}</option>{% endfor %}</select></td>
         <td><button type="submit">変更する</button></td>
         
       </tr>

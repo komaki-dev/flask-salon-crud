@@ -22,7 +22,7 @@
         <td>{{row["username"]}}</td>
         <td>{{row["date"]}}</td>
         <td>{{time_dict[row["time"]]}}</td>
-        <td>{{menu_dict[row["menu_id"]]}}</td>
+        <td>{{row["menu_name"]}}</td>
         <td>
           <a href="{{url_for('edit',id=row.res_id)}}" class="button-link"
             >予約の変更</a

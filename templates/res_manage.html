@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}" />
+    <title>予約一覧 管理者用</title>
+  </head>
+  <body>
+    <h1>予約一覧</h1>
+
+    <table border="1">
+      <tr>
+        <th>お名前</th>
+        <th>日にち</th>
+        <th>時間</th>
+        <th>メニュー</th>
+      </tr>
+      {% for row in reservations %}
+      <tr>
+        <td>{{row["username"]}}</td>
+        <td>{{row["date"]}}</td>
+        <td>{{time_dict[row["time"]]}}</td>
+        <td>{{menu_dict[row["menu_id"]]}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <div class="center">
+      <a href="{{url_for('admin')}}" class="button-link">管理者ページへ戻る</a>
+    </div>
+  </body>
+</html>

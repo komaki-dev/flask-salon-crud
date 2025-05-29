@@ -27,12 +27,6 @@ def close_db(exception):
 @app.route("/")
 def index():
 
-    menu_dict = {
-        1:"カット",
-        2:"カラー",
-        3:"トリートメント"
-    }
-
     time_dict ={
         "am_1":"9:00～10:00",
         "am_2":"10:00～11:00",
@@ -46,7 +40,9 @@ def index():
         "pm_6":"18:00～19:00"
     }
     username = session.get("username")
-    return render_template("main.html", username=username,menu_dict=menu_dict,time_dict=time_dict)
+    db = get_db()
+    menus =db.execute("SELECT * FROM menus").fetchall()
+    return render_template("main.html", username=username,menus=menus,time_dict=time_dict)
 
 
 
@@ -65,6 +61,8 @@ def login():
             session["username"] = username
             session["user_id"]= user["id"]
             session["role"] = user["role"]
+            if user["role"] =="admin":
+                return redirect(url_for("admin"))
 
             pending =session.pop("pending_reservation",None) # 一度取得して削除
             if pending: #セッションに保存されてたらログインしてそのまま予約完了させる
@@ -178,11 +176,13 @@ def inquiry():
     db = get_db()
     user_inquiry =db.execute("SELECT users.username,\
                             reservations.id AS res_id,date,\
-                            time, menu_id, is_cancelled\
+                            time, menu_id, is_cancelled,\
+                            menus.id AS menus_id, name AS menu_name,duration\
                             FROM users JOIN reservations ON \
-                            users.id = reservations.user_id WHERE user_id=? AND is_cancelled =?", (user_id,0)).fetchall()
+                            users.id = reservations.user_id \
+                            JOIN menus ON reservations.menu_id = menus.id WHERE reservations.user_id=? AND reservations.is_cancelled =?", (user_id,0)).fetchall()
        
-    return render_template("inquiry.html",user_inquiry=user_inquiry,menu_dict=menu_dict, time_dict=time_dict)
+    return render_template("inquiry.html",user_inquiry=user_inquiry, time_dict=time_dict)
 
         
 @app.route("/edit/<int:id>",methods=["GET","POST"])
@@ -197,8 +197,67 @@ def edit(id):
         db.commit()
 
         return redirect(url_for('inquiry'))
-        
 
+    time_dict ={
+        "am_1":"9:00～10:00",
+        "am_2":"10:00～11:00",
+        "am_3":"11:00～12:00",
+
+        "pm_1":"13:00～14:00",
+        "pm_2":"14:00～15:00",
+        "pm_3":"15:00～16:00",
+        "pm_4":"16:00～17:00",
+        "pm_5":"17:00～18:00",
+        "pm_6":"18:00～19:00"
+    }
+
+    db =get_db()
+    edit_inquiry = db.execute("SELECT users.username,\
+                              reservations.id AS res_id, date,time,menu_id,\
+                              menus.id AS menus_id ,name AS menu_name\
+                              FROM users JOIN reservations ON \
+                              users.id =reservations.user_id \
+                              JOIN menus ON reservations.menu_id = menus.id WHERE reservations.id=?",(id,)).fetchall()
+    selected_time = db.execute("SELECT time FROM reservations WHERE id=?",(id,)).fetchone()["time"]
+    selected_menu = db.execute("SELECT menu_id FROM reservations WHERE id=?", (id,)).fetchone()["menu_id"]
+    menus = db.execute("SELECT * FROM menus").fetchall()
+
+
+    return render_template("edit.html",edit_inquiry=edit_inquiry,
+                           time_dict=time_dict,
+                           selected_time=selected_time,selected_menu=selected_menu,menus=menus)
+
+
+@app.route("/cancelled/<int:id>")
+def cancelled(id):
+
+
+    db = get_db()
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    db.execute("UPDATE reservations SET is_cancelled = 1, cancelled_at=? WHERE id=?",(now,id))
+    db.commit()
+
+    return redirect(url_for('inquiry'))
+
+
+@app.route("/admin",methods=["GET","POST"])
+def admin():
+    if request.method =="POST":
+        menu_name = request.form["menu_name"]
+        duration = request.form["duration"]
+
+        db = get_db()
+        db.execute("INSERT INTO menus (name,duration) VALUES (?,?)",(menu_name,duration))
+        db.commit()
+        return redirect(url_for('admin'))
+
+    db = get_db()
+    menus= db.execute("SELECT * FROM menus").fetchall()
+    
+    return render_template("admin.html",menus=menus)
+
+@app.route("/res_manage")
+def res_manage():
 
     menu_dict = {
         1:"カット",
@@ -219,33 +278,12 @@ def edit(id):
         "pm_6":"18:00～19:00"
     }
 
-    db =get_db()
-    edit_inquiry = db.execute("SELECT users.username,\
+    db = get_db()
+    reservations = db.execute("SELECT users.username,\
                               reservations.id AS res_id, date,time,menu_id\
                               FROM users JOIN reservations ON \
-                              users.id =reservations.user_id WHERE reservations.id=?",(id,)).fetchall()
-    selected_time = db.execute("SELECT time FROM reservations WHERE id=?",(id,)).fetchone()["time"]
-    selected_menu = db.execute("SELECT menu_id FROM reservations WHERE id=?",(id,)).fetchone()["menu_id"]
-
-    return render_template("edit.html",edit_inquiry=edit_inquiry,
-                           time_dict=time_dict,
-                           menu_dict=menu_dict,
-                           selected_time=selected_time,selected_menu=selected_menu)
-
-
-@app.route("/cancelled/<int:id>")
-def cancelled(id):
-
-
-    db = get_db()
-    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    db.execute("UPDATE reservations SET is_cancelled = 1, cancelled_at=? WHERE id=?",(now,id))
-    db.commit()
-
-    return redirect(url_for('inquiry'))
-
-
-
+                              users.id =reservations.user_id WHERE is_cancelled=0").fetchall()
+    return render_template("res_manage.html",reservations=reservations,time_dict=time_dict,menu_dict=menu_dict)
 
 
 

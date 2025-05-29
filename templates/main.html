@@ -59,8 +59,8 @@
     >
       <div class="menu_name">
         メニュー：<select name="menu">
-          {% for value, label in menu_dict.items() %}
-          <option value="{{value}}">{{label}}</option>
+          {% for menu in menus %}
+          <option value="{menu['id']}">{{menu['name']}}</option>
           {% endfor %}
         </select>
       </div>

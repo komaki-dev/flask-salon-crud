@@ -43,6 +43,8 @@ CREATE TABLE IF NOT EXISTS menus(
     c.execute("SELECT * FROM users WHERE username = ?", ("admin",))
     if not c.fetchone():
         c.execute("INSERT INTO users (username, password, role) VALUES (?,?,?)",("admin", hashed_pw,"admin"))
+        con.commit()
+        con.close
 
 
 if __name__ == "__main__":
