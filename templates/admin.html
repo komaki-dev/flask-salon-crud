@@ -3,28 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{url_for('static', filename='admin.css')}}" />
 
     <title>Lueur 管理者ページ</title>
   </head>
   <body>
-    <h1>管理者用ページ</h1>
-    <a href="{{url_for('res_manage')}}">予約一覧</a><br>
-    <a href="#">ユーザー管理</a>
-    <p>メニュー管理</p>
+    <div class="container">
+      <h1>管理者用ページ</h1>
+      <div class="section">
+        <a href="{{url_for('res_manage')}}">予約一覧</a><br />
+        <a href="#">ユーザー管理</a>
+      </div>
+      <div class="section">
+        <p>メニュー管理</p>
 
-    <ul>
-      {% for row in menus %}
-      <li>{{row['id']}}:{{row['name']}}({{row['duration']}}分)</li>
-      {% endfor %}
-    </ul>
-    <form action="#" method="post">
-        <input type="text" name="menu_name" placeholder="メニュー名">
-        <input type="text" name="duration" placeholder="所要時間（分）">
-        <button type="submit">追加</button>
-    </form>
+        <ul>
+          {% for row in menus %}
+          <li>{{row['id']}}:{{row['name']}}({{row['duration']}}分)</li>
+          {% endfor %}
+        </ul>
+        <form action="#" method="post">
+          <input type="text" name="menu_name" placeholder="メニュー名" />
+          <input type="text" name="duration" placeholder="所要時間（分）" />
+          <button type="submit">追加</button>
+        </form>
+      </div>
 
-    
-    <p>統計・売上</p>
-    <a href="{{url_for('logout')}}" class="back-to-top">ログアウト</a>
+      <div class="section">
+        <p>統計・売上</p>
+
+        <a href="{{url_for('logout')}}" class="back-to-top">ログアウト</a>
+      </div>
+    </div>
   </body>
 </html>
