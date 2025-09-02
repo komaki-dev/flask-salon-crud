@@ -2,11 +2,14 @@ from flask import Flask,request,render_template,redirect,url_for,session,g
 from werkzeug.security import check_password_hash,generate_password_hash
 import sqlite3
 from datetime import datetime
+import os
+from dotenv import load_dotenv
 
 from init_db import init_db
 
+load_dotenv()
 app = Flask(__name__)
-app.secret_key ="sesesesecret"
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 DATABASE = "salon_db"
 
 def get_db():
@@ -286,20 +289,11 @@ def res_manage():
     return render_template("res_manage.html",reservations=reservations,time_dict=time_dict,menu_dict=menu_dict)
 
 
-
-
 @app.route("/logout")
 def logout():
     session.pop("username")
 
     return redirect(url_for('index'))
-    #session.pop("reservation_info")
-
-    #session['reservation_info'] = {
-   # 'menu': request.form['menu'],
-   # 'time': request.form['time']}
-
-
 
 if __name__ == "__main__":
     app.run(debug=True)

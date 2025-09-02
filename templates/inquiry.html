@@ -24,11 +24,11 @@
         <td>{{time_dict[row["time"]]}}</td>
         <td>{{row["menu_name"]}}</td>
         <td>
-          <a href="{{url_for('edit',id=row.res_id)}}" class="button-link"
+          <a href="{{url_for('edit',id=row['res_id'])}}" class="button-link"
             >予約の変更</a
           ><br />
           <form
-            action="{{url_for('cancelled',id = row.res_id)}}"
+            action="{{url_for('cancelled',id = row['res_id'])}}"
             class="mini-form"
           >
             <button
